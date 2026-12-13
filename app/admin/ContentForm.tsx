@@ -28,6 +28,18 @@ async function uploadFile(file: File, blobEnabled: boolean): Promise<string> {
   return (await res.json()).url;
 }
 
+async function diagnose(err: unknown): Promise<string> {
+  const msg = err instanceof Error ? err.message : String(err);
+  if (/content type|contentType/i.test(msg)) return "Formato de arquivo não permitido. Use imagem ou vídeo.";
+  if (/too large|file size|maximumSize/i.test(msg)) return "Arquivo grande demais (máximo de 500 MB).";
+  try {
+    const res = await fetch("/api/upload/check", { cache: "no-store" });
+    const data = await res.json();
+    if (data?.message) return data.message;
+  } catch {}
+  return msg || "Tente novamente.";
+}
+
 export default function ContentForm({
   content,
   blobEnabled,
@@ -70,7 +82,8 @@ export default function ContentForm({
           );
         } catch (err) {
           console.error(err);
-          setUploadError(`Não foi possível enviar "${p.file.name}". Tente novamente.`);
+          const reason = await diagnose(err);
+          setUploadError(`Não foi possível enviar "${p.file.name}". ${reason}`);
           setItems((prev) => prev.filter((i) => i.key !== p.key));
         }
       }),

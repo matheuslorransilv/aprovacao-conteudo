@@ -15,7 +15,7 @@ const MIME: Record<string, string> = {
 
 export async function POST(request: Request) {
   if (process.env.BLOB_READ_WRITE_TOKEN || process.env.VERCEL) {
-    return new NextResponse("Use o Vercel Blob em produção.", { status: 400 });
+    return new NextResponse("Armazenamento de mídias não configurado (Vercel Blob).", { status: 400 });
   }
   if (!(await isAdmin())) return new NextResponse("Não autorizado", { status: 401 });
 
