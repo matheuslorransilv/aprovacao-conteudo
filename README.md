@@ -6,14 +6,15 @@ Plataforma simples para o cliente aprovar ou reprovar posts (imagem, vídeo ou c
 - **`/c/<id>`**: tela do cliente. Ele vê as mídias e a legenda e clica em **Aprovar** ou **Reprovar** (a reprovação exige um motivo).
 - Ao editar um conteúdo reprovado, ele volta para "Aguardando" e o **mesmo link** pode ser reenviado.
 
-Next.js · fonte Satoshi (Fontshare) · Vercel Blob (mídias) · Upstash Redis (dados).
+Next.js · fonte Satoshi (Fontshare) · Vercel Blob (mídias) · Neon Postgres ou Upstash Redis (dados).
 
 ## Publicar na Vercel
 
 1. Em [vercel.com/new](https://vercel.com/new), importe este repositório e clique em **Deploy**.
 2. No projeto, vá em **Storage** e conecte:
    - **Blob**: crie um Blob store com acesso **Public**. Isso cria a variável `BLOB_READ_WRITE_TOKEN`.
-   - **Upstash for Redis** (Marketplace, plano gratuito). Isso cria `KV_REST_API_URL` e `KV_REST_API_TOKEN`.
+   - **Banco de dados**: **Neon** (Postgres, plano gratuito), que cria `DATABASE_URL`. Também funciona com **Upstash for Redis** (`KV_REST_API_URL` / `KV_REST_API_TOKEN`).
+     A plataforma cria sozinha a tabela `aprovacao_conteudos`, então pode usar um banco Neon que você já tenha.
 3. Em **Settings → Environment Variables**, adicione `ADMIN_PASSWORD` com a senha do painel.
 4. Faça **Redeploy** para aplicar as variáveis.
 5. Acesse `https://seu-projeto.vercel.app/admin`.
