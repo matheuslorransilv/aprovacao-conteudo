@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { adminPassword, isAdmin, safeEqual, sessionToken, SESSION_COOKIE } from "@/lib/auth";
-import { deleteContent, getContent, saveContent } from "@/lib/store";
+import { deleteContent, deleteLink, getContent, getLink, saveContent, saveLink } from "@/lib/store";
 import { newId } from "@/lib/id";
 import type { Media } from "@/lib/types";
 
@@ -86,5 +86,43 @@ export async function deleteContentAction(formData: FormData) {
   if (!(await isAdmin())) return;
   const id = String(formData.get("id") ?? "");
   if (id) await deleteContent(id);
+  revalidatePath("/admin");
+}
+
+function parseIds(raw: FormDataEntryValue | null): string[] {
+  try {
+    const list = JSON.parse(String(raw ?? "[]"));
+    return Array.isArray(list) ? [...new Set(list.filter((x) => typeof x === "string"))] : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveLinkAction(_: FormState, formData: FormData): Promise<FormState> {
+  if (!(await isAdmin())) return { error: "Sessão expirada. Entre novamente." };
+
+  const id = String(formData.get("id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const contentIds = parseIds(formData.get("contentIds"));
+
+  if (!title) return { error: "Dê um nome para o link." };
+  if (!contentIds.length) return { error: "Selecione pelo menos um conteúdo." };
+
+  if (id) {
+    const existing = await getLink(id);
+    if (!existing) return { error: "Link não encontrado." };
+    await saveLink({ ...existing, title, contentIds });
+  } else {
+    await saveLink({ id: newId(), title, contentIds, createdAt: Date.now() });
+  }
+
+  revalidatePath("/admin");
+  redirect("/admin?aba=links");
+}
+
+export async function deleteLinkAction(formData: FormData) {
+  if (!(await isAdmin())) return;
+  const id = String(formData.get("id") ?? "");
+  if (id) await deleteLink(id);
   revalidatePath("/admin");
 }

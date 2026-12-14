@@ -1,13 +1,17 @@
 "use client";
 
-import { deleteContentAction } from "./actions";
+import { deleteContentAction, deleteLinkAction } from "./actions";
 
-export default function DeleteButton({ id }: { id: string }) {
+export default function DeleteButton({ id, kind = "content" }: { id: string; kind?: "content" | "link" }) {
+  const isLink = kind === "link";
   return (
     <form
-      action={deleteContentAction}
+      action={isLink ? deleteLinkAction : deleteContentAction}
       onSubmit={(e) => {
-        if (!confirm("Excluir este conteúdo? O link deixará de funcionar.")) e.preventDefault();
+        const msg = isLink
+          ? "Excluir este link? Os conteúdos continuam salvos, mas o link deixa de funcionar."
+          : "Excluir este conteúdo? O link deixará de funcionar.";
+        if (!confirm(msg)) e.preventDefault();
       }}
     >
       <input type="hidden" name="id" value={id} />

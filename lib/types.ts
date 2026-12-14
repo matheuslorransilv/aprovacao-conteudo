@@ -23,3 +23,11 @@ export const STATUS_LABEL: Record<Status, string> = {
   approved: "Aprovado",
   rejected: "Reprovado",
 };
+
+/** Um link que reúne vários conteúdos para o cliente aprovar de uma vez. */
+export type ReviewLink = {
+  id: string;
+  title: string;
+  contentIds: string[];
+  createdAt: number;
+};

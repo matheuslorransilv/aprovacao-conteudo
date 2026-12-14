@@ -4,6 +4,7 @@ Plataforma simples para o cliente aprovar ou reprovar posts (imagem, vídeo ou c
 
 - **`/admin`**: painel protegido por senha. Crie o conteúdo, envie as mídias, escreva a legenda e copie o link.
 - **`/c/<id>`**: tela do cliente. Ele vê as mídias e a legenda e clica em **Aprovar** ou **Reprovar** (a reprovação exige um motivo).
+- **Links com vários** (aba no painel): junte vários conteúdos em um só link (`/l/<id>`). O cliente aprova ou reprova cada um, vendo o progresso no topo.
 - Ao editar um conteúdo reprovado, ele volta para "Aguardando" e o **mesmo link** pode ser reenviado.
 
 Next.js · fonte Satoshi (Fontshare) · Vercel Blob (mídias) · Neon Postgres ou Upstash Redis (dados).

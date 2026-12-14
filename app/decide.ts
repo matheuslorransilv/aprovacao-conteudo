@@ -28,5 +28,6 @@ export async function decide(
   };
   await saveContent(updated);
   revalidatePath("/admin");
+  revalidatePath("/l/[id]", "page");
   return { content: updated };
 }
