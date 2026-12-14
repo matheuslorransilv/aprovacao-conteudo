@@ -2,7 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import Link from "next/link";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import { saveContentAction } from "./actions";
 import type { Content, Media } from "@/lib/types";
 
@@ -14,7 +14,7 @@ const key = () => `m${Date.now()}-${counter++}`;
 async function uploadFile(file: File, blobEnabled: boolean): Promise<string> {
   if (blobEnabled) {
     const safeName = file.name.normalize("NFD").replace(/[^\w.-]+/g, "-");
-    const blob = await upload(`conteudos/${safeName}`, file, {
+    const blob = await uploadPresigned(`conteudos/${safeName}`, file, {
       access: "public",
       handleUploadUrl: "/api/upload",
       multipart: file.size > 20 * 1024 * 1024,

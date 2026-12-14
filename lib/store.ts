@@ -130,4 +130,5 @@ export async function deleteContent(id: string): Promise<void> {
   await writeDb(db);
 }
 
-export const blobEnabled = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+/** Blob conectado: via OIDC (BLOB_STORE_ID, padrão atual da Vercel) ou token antigo. */
+export const blobEnabled = Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
